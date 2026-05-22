@@ -119,16 +119,26 @@ seed-data-cases.xlsx
 # Project Structure
 
 ```txt
-src/
-├── brands/
-│   ├── schemas/
-│   ├── scripts/
-│   ├── transformers/
-│   ├── brands.module.ts
-│   └── brands.service.ts
+.
+├── src/
+│   ├── brands/
+│   │   ├── schemas/
+│   │   ├── scripts/
+│   │   ├── transformers/
+│   │   ├── brands.module.ts
+│   │   └── brands.service.ts
+│   │
+│   ├── app.module.ts
+│   └── main.ts
 │
-├── app.module.ts
-└── main.ts
+├── .env
+├── .gitignore
+├── pleny.brands.json
+├── seed-data-cases.xlsx
+├── README.md
+├── package.json
+├── tsconfig.json
+└── nest-cli.json
 ```
 
 ---
@@ -143,7 +153,25 @@ npm install
 
 ---
 
-## 2. Start MongoDB
+## 2. Environment Variables
+
+Create a `.env` file in the project root and add the following variables:
+
+```env
+MONGO_INITDB_ROOT_USERNAME=your_username
+MONGO_INITDB_ROOT_PASSWORD=your_password
+MONGODB_URI=mongodb://your_username:your_password@localhost:27017/pleny?authSource=admin
+```
+
+If you are using a local MongoDB instance without authentication:
+
+```env
+MONGODB_URI=mongodb://localhost:27017/pleny
+```
+
+---
+
+## 3. Start MongoDB
 
 Ensure MongoDB is running locally.
 
@@ -155,7 +183,7 @@ mongodb://localhost:27017/pleny
 
 ---
 
-## 3. Import the Original Dataset
+## 4. Import the Original Dataset
 
 Import the provided `brands.json` file into MongoDB.
 
@@ -167,7 +195,7 @@ brands
 
 ---
 
-## 4. Run the ETL Pipeline
+## 5. Run the ETL Pipeline
 
 ```bash
 npm run start:dev
