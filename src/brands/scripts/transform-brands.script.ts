@@ -30,7 +30,13 @@ export class TransformBrandsScript {
                             _id: rawBrand._id,
                         },
                         update: {
-                            $set: transformedBrand,
+                            $set: {
+                                ...transformedBrand,
+                                // Preserve timestamps consistency with the schema configuration (timestamps: true)
+                                // because they were imported directly into MongoDB before the transformation process
+                                createdAt: rawBrand.createdAt as Date || new Date(),
+                                updatedAt: new Date(),
+                            },
                             $unset: {
                                 yearCreated: '',
                                 yearsFounded: '',
