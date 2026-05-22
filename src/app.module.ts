@@ -1,4 +1,5 @@
 import {Module} from '@nestjs/common';
+import {BrandsModule} from './brands/brands.module';
 import {ConfigModule, ConfigService} from "@nestjs/config";
 import {MongooseModule} from "@nestjs/mongoose";
 
@@ -13,6 +14,7 @@ import {MongooseModule} from "@nestjs/mongoose";
             }),
             inject: [ConfigService]
         }),
+        BrandsModule,
     ],
 })
 export class AppModule {
